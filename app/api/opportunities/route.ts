@@ -16,7 +16,6 @@ export async function GET(req: NextRequest) {
     const where = {
       user: {
         verified: true,
-        isEmailVerified: true,
       },
     } as const;
 

@@ -24,7 +24,6 @@ export async function GET(req: NextRequest) {
     // Use Prisma's typed where input
     const where: Prisma.UserWhereInput = {
       verified: true,
-      isEmailVerified: true,
     };
 
     // year filter

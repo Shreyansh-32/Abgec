@@ -1,6 +1,6 @@
 # 🎓 Alumni Directory – GEC Bilaspur
 
-A full-stack **Alumni Directory platform** for Government Engineering College, Bilaspur that allows alumni to register, verify their email, manage profiles, and appear in a searchable alumni directory only after verification.
+A full-stack **Alumni Directory platform** for Government Engineering College, Bilaspur that allows alumni to register, manage profiles, and appear in a searchable alumni directory after approval.
 
 The platform focuses on **authenticity, privacy, and clean UX**, ensuring that only verified alumni are listed publicly.
 
@@ -8,10 +8,9 @@ The platform focuses on **authenticity, privacy, and clean UX**, ensuring that o
 
 ## ✨ Features
 
-### 👤 Authentication & Verification
+### 👤 Authentication & Approval
 - Secure user registration and login
-- Email OTP verification before appearing in the directory
-- Only **verified & email-verified alumni** are visible publicly
+- Only **verified alumni** are visible publicly
 
 ### 🧾 Alumni Profiles
 - Alumni can manage:
@@ -62,12 +61,6 @@ The platform focuses on **authenticity, privacy, and clean UX**, ensuring that o
 - PostgreSQL
 - NextAuth (Credentials Provider)
 
-### Email & Verification
-- OTP-based email verification
-- Email delivery using **Brevo (Sendinblue)** / SMTP
-
----
-
 ## 🗂️ Database Schema (Core Models)
 
 ### User
@@ -75,21 +68,12 @@ The platform focuses on **authenticity, privacy, and clean UX**, ensuring that o
 - Verification status
 - Profile & proof documents
 
-### OTP
-- Hashed OTP
-- Expiry time
-- User relation
-
----
-
 ## 🔄 User Flow
 
 1. User registers and uploads proof document  
 2. Account created but not visible in directory  
-3. OTP sent to registered email  
-4. User verifies email using OTP  
-5. Verified alumni appear in the directory  
-6. Alumni can update profile details
+3. Verified alumni appear in the directory  
+4. Alumni can update profile details
 
 ---
 
@@ -132,7 +116,7 @@ npm run dev
 
 ## 🏫 About the Project
 
-This project was built to **digitize and modernize alumni records** for Government Engineering College, Bilaspur while ensuring **trust and authenticity** through proof-based registration and email verification.
+This project was built to **digitize and modernize alumni records** for Government Engineering College, Bilaspur while ensuring **trust and authenticity** through proof-based registration and profile moderation.
 
 ---
 

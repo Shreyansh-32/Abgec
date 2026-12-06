@@ -68,6 +68,7 @@ export async function POST(req: NextRequest) {
           designation,
           organisation,
           role: "alumni",
+          isEmailVerified: true,
           proofPicture,
           location
         },

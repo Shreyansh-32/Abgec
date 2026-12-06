@@ -8,7 +8,6 @@ import Image from "next/image";
 import Link from "next/link";
 import axios from "axios";
 import toast from "react-hot-toast";
-import { useRouter } from "next/navigation";
 import { UploadButton } from "@/utils/uploadthing";
 import Footer from "@/app/components/Footer";
 import { signOut } from "next-auth/react";
@@ -39,7 +38,6 @@ interface UserProfile {
   location?: string | null;
   role: string;
   verified: boolean;
-  isEmailVerified: boolean;
   profilePicture?: string | null;
   proofPicture?: string | null;
 }
@@ -49,7 +47,6 @@ export default function ProfilePage() {
   const { data: session, status } = useSession();
   const [user, setUser] = useState<UserProfile | null>(null);
   const [loading, setLoading] = useState(true);
-  const router = useRouter();
   const searchParams = useSearchParams();
   const dialogParam = searchParams.get("dialog");
 
@@ -74,12 +71,6 @@ export default function ProfilePage() {
   // Handlers
   const handleProfileUpdate = (updatedUser: UserProfile) => {
     setUser(updatedUser);
-  };
-
-  const handleRedirectToVerify = () => {
-    if (!user?.id)
-      return toast.error("User ID missing. Refresh and try again.");
-    router.push(`/verify?userId=${user.id}`);
   };
 
   // --- Loading / Auth States ---
@@ -168,29 +159,6 @@ export default function ProfilePage() {
           </div>
 
           <div className="p-6 sm:p-10 space-y-10">
-            {/* Email Verification Warning */}
-            {!user.isEmailVerified && (
-              <div className="w-full bg-yellow-50 border-l-4 border-yellow-500 p-5 rounded-md shadow-sm flex flex-col md:flex-row md:items-center justify-between gap-4 text-left">
-                <div className="text-yellow-900 space-y-1">
-                  <h3 className="font-bold text-base flex items-center gap-2">
-                    <span className="text-xl">⚠️</span> Email not verified
-                  </h3>
-                  <p className="text-sm text-yellow-800/90 max-w-xl">
-                    Your profile is hidden from the Alumni Directory. Please
-                    verify your email to become visible and access full
-                    features.
-                  </p>
-                </div>
-
-                <Button
-                  onClick={handleRedirectToVerify}
-                  className="bg-yellow-600 hover:bg-yellow-700 text-white border-none whitespace-nowrap md:w-auto w-full"
-                >
-                  Verify Email
-                </Button>
-              </div>
-            )}
-
             {/* Profile Content Grid */}
             <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
               {/* Left Column: Avatar & Contact */}

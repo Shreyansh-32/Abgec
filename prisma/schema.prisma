@@ -20,23 +20,12 @@ model User{
   role      String
   location String?
   verified    Boolean   @default(false)
-  isEmailVerified   Boolean   @default(false)
+  isEmailVerified   Boolean   @default(true)
   profilePicture    String?
   proofPicture      String?
-  otp   Otp[]
   mentor  Mentor?
   achievements  Achievement[]
   opportunities   Opportunity[]
-}
-
-model Otp{
-  id    Int     @id     @default(autoincrement())
-  userId   Int
-  otp     String
-  user    User    @relation(fields: [userId] , references: [id])
-  expires   DateTime
-  createdAt DateTime @default(now())
-  @@index([userId, createdAt])
 }
 
 model Mentor{

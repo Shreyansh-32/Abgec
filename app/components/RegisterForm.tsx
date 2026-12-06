@@ -77,8 +77,6 @@ const ProofUpload = ({ onUploaded, loadingUpload, setLoadingUpload }: ProofUploa
     }
 
     const mime = typeof first.type === "string" ? (first.type as string) : undefined;
-    const name = typeof first.name === "string" ? (first.name as string) : undefined;
-
     setType(mime);
 
     if (url) {
@@ -439,7 +437,7 @@ export default function RegisterForm() {
 
                 {/* Submit */}
                 <Button type="submit" className="w-full bg-blue-600 hover:bg-blue-700" disabled={submitted || !proofUrl || loadingUpload}>
-                  {submitted ? "Submitting..." : "Verify your mail and Join Alumni Network"}
+                  {submitted ? "Submitting..." : "Join Alumni Network"}
                 </Button>
               </form>
             </Form>
