@@ -1,7 +1,7 @@
 // app/profile/page.tsx
 "use client";
 
-import { useEffect, useState } from "react";
+import { Suspense, useEffect, useState } from "react";
 import { useSession } from "next-auth/react";
 import { useSearchParams } from "next/navigation";
 import Image from "next/image";
@@ -43,7 +43,7 @@ interface UserProfile {
 }
 
 // --- Main Page Component ---
-export default function ProfilePage() {
+function ProfilePageContent() {
   const { data: session, status } = useSession();
   const [user, setUser] = useState<UserProfile | null>(null);
   const [loading, setLoading] = useState(true);
@@ -230,6 +230,20 @@ export default function ProfilePage() {
       </main>
       <Footer />
     </div>
+  );
+}
+
+export default function ProfilePage() {
+  return (
+    <Suspense
+      fallback={
+        <div className="flex justify-center items-center h-screen bg-gray-50">
+          <p className="text-gray-600 animate-pulse">Loading profile...</p>
+        </div>
+      }
+    >
+      <ProfilePageContent />
+    </Suspense>
   );
 }
 
